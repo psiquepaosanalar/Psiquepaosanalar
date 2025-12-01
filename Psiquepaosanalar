@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nelly Paola Sánchez Alarcón — Psicóloga</title>
+  <meta name="description" content="Psicóloga clínica y terapeuta. Atención en ansiedad, depresión, autoestima e inteligencia emocional. Agenda tu cita." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#FBFAFF;
+      --card:#FFFFFF;
+      --accent:#7C5CF6; /* lila suave */
+      --accent-2:#4CC9B0; /* verde suave */
+      --muted:#6B6B7A;
+      --radius:14px;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 30px rgba(20,20,50,0.06);
+      --maxw:1100px;
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,var(--bg) 0%, #F3F2FF 100%);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+    }
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-bottom:26px;
+    }
+    .logo{
+      width:76px;
+      height:76px;
+      border-radius:12px;
+      overflow:hidden;
+      flex:0 0 76px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:var(--shadow);
+    }
+    .logo img{width:100%;height:100%;object-fit:cover;display:block}
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .brand h1{
+      font-size:20px;
+      margin:0;
+      font-weight:700;
+      letter-spacing:-0.2px;
+    }
+    .brand p{margin:0;color:var(--muted);font-size:14px}
+
+    nav{margin-left:auto;display:flex;gap:10px;align-items:center}
+    .btn{
+      background:var(--accent);
+      color:white;
+      border:none;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 18px rgba(124,92,246,0.18);
+      text-decoration:none;
+    }
+    .secondary{
+      background:transparent;
+      border:1px solid rgba(17,17,17,0.06);
+      color:var(--muted);
+      padding:8px 12px;
+      border-radius:10px;
+      text-decoration:none;
+    }
+
+    main{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+    @media (max-width:900px){
+      main{grid-template-columns:1fr; padding-bottom:40px}
+      header{gap:12px}
+    }
+
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));
+      padding:28px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      display:flex;
+      gap:20px;
+      align-items:center;
+    }
+    .hero-left{flex:1}
+    .hero h2{margin:0 0 8px 0;font-size:26px}
+    .hero p{margin:0;color:var(--muted)}
+    .hero-cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+    .pill{
+      background:rgba(124,92,246,0.08);
+      color:var(--accent);
+      padding:8px 12px;border-radius:999px;font-weight:600;font-size:13px;
+    }
+
+    .services{
+      margin-top:18px;
+      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+    }
+    @media (max-width:900px){ .services{grid-template-columns:repeat(2,1fr)}}
+    .card{
+      background:var(--card);
+      padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(20,20,50,0.04);
+      border:1px solid rgba(16,16,40,0.03);
+    }
+    .card h3{margin:0 0 6px 0;font-size:15px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    aside{
+      position:sticky;
+      top:28px;
+      align-self:start;
+    }
+    .contact{
+      background:linear-gradient(180deg, #fff, #FBFBFF);
+      padding:18px;border-radius:14px;box-shadow:var(--shadow);
+      border:1px solid rgba(16,16,40,0.03);
+    }
+    .contact h4{margin:0 0 8px 0}
+    .contact form{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    input[type="text"], input[type="email"], textarea{
+      padding:10px;border-radius:10px;border:1px solid rgba(16,16,40,0.06);font-size:14px;
+    }
+    textarea{min-height:110px;resize:vertical}
+    .contact .small{font-size:13px;color:var(--muted)}
+    .socials{display:flex;gap:8px;margin-top:10px}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px;border-radius:10px;text-decoration:none;color:var(--muted);border:1px solid rgba(16,16,40,0.03);background:transparent;font-size:14px}
+
+    .testimonials{margin-top:20px;display:grid;gap:12px}
+    .testimonial{padding:12px;border-radius:10px;background:linear-gradient(180deg,#FFFFFF,#FBFBFF);border:1px solid rgba(16,16,40,0.03)}
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px;padding:18px 0}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .center{display:flex;align-items:center;justify-content:center}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true">
+        <!-- Reemplaza logo.png por tu logo real. Se mostrará en cada página -->
+        <img src="logo.png" alt="Logo Nelly Paola Sánchez Alarcón" onerror="this.style.display='none'">
+      </div>
+      <div class="brand">
+        <h1>Nelly Paola Sánchez Alarcón</h1>
+        <p>Psicóloga clínica · Terapia individual y de pareja</p>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <a class="secondary" href="#servicios">Servicios</a>
+        <a class="secondary" href="#testimonios">Testimonios</a>
+        <a class="btn" href="#contacto">Agenda tu cita</a>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <div class="hero" role="region" aria-labelledby="hero-title">
+          <div class="hero-left">
+            <h2 id="hero-title">Bienvenido — terapia clara, humana y con resultados</h2>
+            <p>Soy <strong>Nelly Paola Sánchez Alarcón</strong>. Acompaño personas con ansiedad, depresión, problemas de autoestima y dificultades en la pareja. Trabajo con herramientas prácticas y emocionalmente inteligentes.</p>
+
+            <div class="hero-cta">
+              <span class="pill">Sesiones presenciales y virtuales</span>
+              <a class="btn" href="#contacto">Agenda tu cita</a>
+              <a class="secondary" href="#servicios">Ver servicios</a>
+            </div>
+
+            <div class="services" id="servicios" aria-label="Servicios principales">
+              <div class="card">
+                <h3>Terapia individual</h3>
+                <p>Trabajo focal en ansiedad, depresión y manejo del estrés.</p>
+              </div>
+              <div class="card">
+                <h3>Terapia de pareja</h3>
+                <p>Comunicación, conflictos y reconstrucción de la confianza.</p>
+              </div>
+              <div class="card">
+                <h3>Inteligencia emocional</h3>
+                <p>Herramientas prácticas para regular emociones y mejorar relaciones.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="width:260px;flex-shrink:0">
+            <div style="background:linear-gradient(180deg,#fff, #F8F7FF);padding:14px;border-radius:12px;box-shadow:var(--shadow);">
+              <p style="margin:0;font-weight:600">¿Primera vez?</p>
+              <p class="muted" style="margin:6px 0 0 0">Sesión inicial: evaluación y plan de trabajo.</p>
+              <ul style="padding-left:18px;margin:12px 0 0 0;color:var(--muted)">
+                <li>Duración: 50 min</li>
+                <li>Modalidad: presencial / online</li>
+                <li>Confidencialidad garantizada</li>
+              </ul>
+              <div style="margin-top:12px">
+                <a class="btn" href="#contacto">Reservar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section id="testimonios" style="margin-top:18px">
+          <h3 style="margin:0 0 10px 0">Testimonios</h3>
+          <div class="testimonials" aria-live="polite">
+            <div class="testimonial">
+              <strong>"Me ayudó a recuperar mi calma"</strong>
+              <p class="muted" style="margin:6px 0 0 0">"Las sesiones me dieron herramientas concretas para manejar la ansiedad." — P.</p>
+            </div>
+            <div class="testimonial">
+              <strong>"La comunicación en casa mejoró"</strong>
+              <p class="muted" style="margin:6px 0 0 0">"Gracias por ayudar a que mi pareja y yo podamos hablar sin pelear tanto." — M.</p>
+            </div>
+          </div>
+        </section>
+
+        <section style="margin-top:18px">
+          <h3>Recursos rápidos</h3>
+          <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+            <a class="card" href="#" style="text-decoration:none;color:inherit;min-width:160px">
+              <h3>Guía para ansiedad</h3>
+              <p class="muted">Estrategias inmediatas para bajar la activación.</p>
+            </a>
+            <a class="card" href="#" style="text-decoration:none;color:inherit;min-width:160px">
+              <h3>Ejercicios de respiración</h3>
+              <p class="muted">Práctica sencilla para devolver calma en 3 minutos.</p>
+            </a>
+          </div>
+        </section>
+      </section>
+
+      <aside>
+        <div class="contact" id="contacto" role="region" aria-labelledby="contacto-title">
+          <h4 id="contacto-title">Agenda tu cita</h4>
+          <p class="small muted">Completa este formulario y te contacto para coordinar día y hora.</p>
+
+          <form id="contactForm" novalidate>
+            <input type="text" id="name" name="name" placeholder="Nombre completo" required aria-required="true">
+            <input type="email" id="email" name="email" placeholder="Correo electrónico" required aria-required="true">
+            <input type="text" id="phone" name="phone" placeholder="Teléfono (opcional)">
+            <textarea id="message" name="message" placeholder="¿Qué te gustaría trabajar en terapia?" required aria-required="true"></textarea>
+
+            <button class="btn" type="submit">Enviar solicitud</button>
+            <p id="formFeedback" class="small muted" style="margin-top:8px"></p>
+          </form>
+
+          <div style="margin-top:12px">
+            <div class="socials" aria-label="Redes sociales">
+              <a href="https://www.facebook.com/PaolaSánchezAlarcón" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://instagram.com/psiquepaosanalar" target="_blank" rel="noopener">Instagram</a>
+            </div>
+            <p class="muted" style="margin-top:10px">Tel: <strong><a href="tel:+57XXXXXXXXX" style="text-decoration:none;color:inherit">+57 XXXXXXXXX</a></strong></p>
+            <p class="muted">Email: <a href="mailto:tuemail@ejemplo.com">tuemail@ejemplo.com</a></p>
+          </div>
+        </div>
+
+        <div style="height:16px"></div>
+
+        <div class="card" style="padding:12px">
+          <h3 style="margin:0 0 6px 0">Tarifa</h3>
+          <p class="muted" style="margin:0">Consulta inicial: <strong>Precio a definir</strong>. Facilito información sobre modalidades y tarifas al contacto.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Nelly Paola Sánchez Alarcón · Psicóloga · <span class="muted">Todos los derechos reservados</span>
+    </footer>
+  </div>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Formulario: validación simple + envío por correo (mailto fallback).
+    const form = document.getElementById('contactForm');
+    const feedback = document.getElementById('formFeedback');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      feedback.textContent = '';
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if(!name || !email || !message){
+        feedback.textContent = 'Por favor completa los campos requeridos.';
+        return;
+      }
+      // validación simple de email
+      const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+      if(!emailRegex.test(email)){
+        feedback.textContent = 'Ingresa un correo válido.';
+        return;
+      }
+
+      // Intento de enviar por fetch a endpoint (si el hosting lo permite).
+      // Si no hay endpoint configurado, abrimos mailto como fallback.
+      const subject = encodeURIComponent('Solicitud de cita — ' + name);
+      const body = encodeURIComponent(
+        'Nombre: ' + name + '\\n' +
+        'Email: ' + email + '\\n' +
+        (phone ? 'Teléfono: ' + phone + '\\n' : '') +
+        '\\nMensaje:\\n' + message
+      );
+
+      // Si quieres reemplazar con tu endpoint, cambia la URL y descomenta fetch.
+      const mailto = `mailto:tuemail@ejemplo.com?subject=${subject}&body=${body}`;
+      // Intentamos abrir el cliente de correo:
+      window.location.href = mailto;
+
+      feedback.textContent = 'Abriendo tu cliente de correo... Si no ves nada, copia y pega la información en un email a tu dirección profesional.';
+      setTimeout(()=>feedback.textContent = '', 6000);
+    });
+  </script>
+</body>
+</html>
